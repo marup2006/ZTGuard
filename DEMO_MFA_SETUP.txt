@@ -1,0 +1,30 @@
+ZTGuard — Fresh-install demo MFA setup keys
+================================================
+
+These setup keys match the demo accounts seeded by this corrected app.py
+ONLY when the database is newly created and the accounts are seeded by app.py.
+
+admin
+Password: Admin@123
+Role: Admin
+Time-based MFA setup key: JXSASWZJVYYPEMWVY7COGY7SVNCOXHXD
+
+manager
+Password: Manager@123
+Role: Manager
+Time-based MFA setup key: SGMMI7TZVAE536O6BSL5DKGWHUSBZ54N
+
+employee
+Password: Employee@123
+Role: Employee
+Time-based MFA setup key: M4D27PBD27SXQDPWQMMCVOGIMHUS6CLX
+
+Add each key in Google Authenticator:
++ -> Enter a setup key -> Account name -> paste key -> Time-based.
+
+IMPORTANT:
+- These are public classroom demonstration credentials, not production secrets.
+- Do not use these credentials for a real deployment.
+- If you already have an existing ztguard.db, these fresh-install keys will NOT
+  replace the secrets in that database. Run `python reset_mfa.py` instead and
+  register the newly generated keys printed by that script.

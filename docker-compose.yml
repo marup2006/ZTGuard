@@ -1,0 +1,17 @@
+services:
+  ztguard:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      ZTGUARD_DB_PATH: /data/ztguard.db
+      # Provide ZTGUARD_FERNET_KEY through your shell or an uncommitted .env file.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ztguard_data:/data
+    restart: unless-stopped
+
+volumes:
+  ztguard_data:
